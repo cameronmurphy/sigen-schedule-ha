@@ -33,6 +33,15 @@ UPDATE_INTERVAL_SECONDS = 300
 EP_STATION_HOME = "device/owner/station/home"
 EP_SCHEDULE_GET = "device/dischargesetting/{station_id}"
 EP_SCHEDULE_SAVE = "device/dischargesetting/batch/save"
+# Operating mode (TOU, Sigen AI, max self-consumption, ...). Paths from the
+# `sigen` PyPI library (v3.0.3); the older device/setting/operational/mode
+# endpoints now 404.
+EP_MODE_ALL = "device/energy-profile/mode/all/{station_id}"
+EP_MODE_CURRENT = "device/energy-profile/mode/current/{station_id}"
+EP_MODE_SET = "device/energy-profile/mode"
+# operationMode for a user-defined energy profile, selected by profileId.
+# Built-in modes are sent with profileId -1.
+MODE_CUSTOM_PROFILE = 9
 
 # dischargeType -> what the window does
 DISCHARGE_TYPES = {

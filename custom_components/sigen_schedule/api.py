@@ -1,7 +1,7 @@
 """Thin async client for the mySigen cloud API.
 
-Only covers what this integration needs: authenticate, find the station, and
-read/write the time-of-use schedule.
+Only covers what this integration needs: authenticate, find the station,
+read/write the time-of-use schedule, and read/set the operating mode.
 """
 
 from __future__ import annotations
@@ -17,6 +17,9 @@ from cryptography.hazmat.primitives import padding as sym_padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from .const import (
+    EP_MODE_ALL,
+    EP_MODE_CURRENT,
+    EP_MODE_SET,
     EP_SCHEDULE_GET,
     EP_SCHEDULE_SAVE,
     EP_STATION_HOME,
@@ -222,6 +225,40 @@ class SigenClient:
         partial update."""
         await self._request(
             "POST", EP_SCHEDULE_SAVE, json_body=self.normalise(periods)
+        )
+
+    async def async_get_modes(self) -> dict[str, Any]:
+        """Every selectable mode: `defaultWorkingModes` ({label, value}) and
+        `energyProfileItems` ({name, profileId}, the user's custom profiles)."""
+        if self.station_id is None:
+            await self.async_fetch_station()
+        data = await self._request(
+            "GET", EP_MODE_ALL.format(station_id=self.station_id)
+        )
+        if not isinstance(data, dict):
+            raise SigenApiError(f"expected a dict of modes, got {type(data)}")
+        return data
+
+    async def async_get_current_mode(self) -> dict[str, Any]:
+        """{currentMode: int, currentProfileId: int}."""
+        if self.station_id is None:
+            await self.async_fetch_station()
+        data = await self._request(
+            "GET", EP_MODE_CURRENT.format(station_id=self.station_id)
+        )
+        if not isinstance(data, dict) or "currentMode" not in data:
+            raise SigenApiError(f"unexpected current mode {data!r}")
+        return data
+
+    async def async_set_mode(self, mode: int, profile_id: int = -1) -> None:
+        await self._request(
+            "PUT",
+            EP_MODE_SET,
+            json_body={
+                "stationId": self.station_id,
+                "operationMode": mode,
+                "profileId": profile_id,
+            },
         )
 
     # ----------------------------------------------------------------- helpers

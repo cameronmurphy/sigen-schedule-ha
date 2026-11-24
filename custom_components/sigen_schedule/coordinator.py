@@ -38,6 +38,8 @@ class SigenScheduleCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
         )
         self.client = client
         self._write_lock = asyncio.Lock()
+        # Set in async_setup_entry when the mode endpoints work.
+        self.mode_coordinator: Any = None
 
     async def _async_update_data(self) -> list[dict[str, Any]]:
         try:

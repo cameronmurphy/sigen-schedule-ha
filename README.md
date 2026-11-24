@@ -1,6 +1,6 @@
 # Sigenergy Schedule — Home Assistant integration
 
-Edit your Sigenergy **time-of-use schedule** from Home Assistant.
+Edit your Sigenergy **time-of-use schedule**, and switch the **operating mode**, from Home Assistant.
 
 Sign in with your mySigen account, and the integration loads your current schedule
 and exposes each period's numeric settings as editable `number` entities.
@@ -43,6 +43,13 @@ to that window type:
 | Charging | Max charge power (grid→battery), Max battery charge power, Max grid import power, Grid charging cut-off SOC |
 | Discharging | Max discharge power (battery→grid), Max battery discharge power, Max grid export power, Grid discharging cut-off SOC |
 | Self-consumption | Max battery charge/discharge power, Max grid import/export power |
+
+Plus one `select`, **Operating mode**, with the built-in modes (TOU, Sigen AI,
+maximum self-consumption, ...) and any custom energy profiles from the app. This is
+how to put the plant back on TOU after a Modbus remote-EMS override, which can leave
+it in maximum self-consumption. A selection shows immediately and is confirmed by the
+next poll (up to 5 min, because of the rate limit). If the mode endpoints fail at
+setup, the select is left out and the schedule entities still load.
 
 A number showing **unknown** means the field is unset in the API — the system default
 applies. Setting a value overrides it. Clearing back to system default isn't supported
