@@ -25,7 +25,10 @@ and restart.
 
 ## Setup
 
-Email, password, and region.
+Email, password, and region. If your account asks for a verification code, enter the one
+Sigenergy emails you. The sign-in is then saved and renewed in the background, so restarting
+Home Assistant doesn't need another code. If it ever stops working, Home Assistant shows a
+prompt to sign in again.
 
 > **Australia and New Zealand accounts must pick "Australia & New Zealand", not
 > "Asia Pacific".** They are different servers (`api-aus` vs `api-apac`) and the

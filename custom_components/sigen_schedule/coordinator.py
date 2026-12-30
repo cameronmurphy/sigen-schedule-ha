@@ -9,7 +9,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import SigenApiError, SigenAuthError, SigenClient, validate_schedule
@@ -46,7 +46,7 @@ class SigenScheduleCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             return await self.client.async_get_schedule()
         except SigenAuthError as err:
             # Surfaces as a re-auth prompt rather than a silent failure.
-            raise UpdateFailed(f"authentication failed: {err}") from err
+            raise ConfigEntryAuthFailed(str(err)) from err
         except SigenApiError as err:
             raise UpdateFailed(str(err)) from err
 

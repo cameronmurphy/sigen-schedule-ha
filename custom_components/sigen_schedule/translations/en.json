@@ -9,14 +9,35 @@
           "password": "Password",
           "region": "Region"
         }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Sigenergy again",
+        "description": "Your saved sign-in for {username} no longer works. Enter your mySigen password. If your account needs a verification code, Sigenergy will email you one next.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "code": {
+        "title": "Enter your verification code",
+        "description": "Sigenergy sent a 6-digit code to {target}. Enter it here before it expires, usually within 5 minutes.",
+        "data": {
+          "code": "Verification code",
+          "resend": "Send me a new code instead"
+        }
       }
     },
     "error": {
       "invalid_auth": "Sign-in failed. Check the password, and check the region — Australian and New Zealand accounts must use \"Australia & New Zealand\", not \"Asia Pacific\".",
-      "cannot_connect": "Could not reach the Sigenergy cloud."
+      "cannot_connect": "Could not reach the Sigenergy cloud.",
+      "invalid_code": "That code isn't right. Check it and try again.",
+      "code_expired": "That code has expired. A new one has been sent.",
+      "code_sent": "A new code has been sent.",
+      "rate_limited": "Sigenergy is limiting how often it sends codes. Wait a few minutes and try again."
     },
     "abort": {
-      "already_configured": "This station is already set up."
+      "already_configured": "This station is already set up.",
+      "reauth_successful": "You're signed in again.",
+      "wrong_account": "That account belongs to a different station."
     }
   }
 }

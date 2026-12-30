@@ -9,7 +9,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import SigenApiError, SigenAuthError, SigenClient
@@ -73,7 +73,9 @@ class SigenModeCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _async_update_data(self) -> dict[str, Any]:
         try:
             return await self.client.async_get_current_mode()
-        except (SigenApiError, SigenAuthError) as err:
+        except SigenAuthError as err:
+            raise ConfigEntryAuthFailed(str(err)) from err
+        except SigenApiError as err:
             raise UpdateFailed(str(err)) from err
 
     def current(self) -> ModeOption | None:

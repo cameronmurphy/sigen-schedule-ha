@@ -4,6 +4,15 @@ DOMAIN = "sigen_schedule"
 
 CONF_REGION = "region"
 CONF_STATION_ID = "station_id"
+# Saved sign-in. MFA accounts can't sign in again unattended, so the tokens have
+# to survive a restart.
+CONF_TOKENS = "tokens"
+CONF_USER_DEVICE_ID = "user_device_id"
+CONF_MFA = "mfa"
+
+TOKEN_ACCESS = "access_token"
+TOKEN_REFRESH = "refresh_token"
+TOKEN_EXPIRES_AT = "expires_at"
 
 # Australia/NZ is `aus` and is a SEPARATE shard from `apac`. Getting this wrong
 # returns "authentication failed" rather than anything region-specific.
